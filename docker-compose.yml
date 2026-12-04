@@ -30,7 +30,9 @@ services:
       - "0.0.0.0:8084:80"       # INTENTIONAL: explicit wildcard bind
     volumes:
       - ./:/var/www
-      - ./docker-compose/nginx:/etc/nginx/conf.d
+      - ${NGINX_CONF_DIR:-./docker-compose/nginx}:/etc/nginx/conf.d
+      # Outside the project tree so code execution in dvla-admin cannot rewrite the logs Wazuh reads
+      - ${NGINX_LOG_DIR:-/var/log/dvla/nginx}:/var/log/nginx
     networks:
       - dvla-net
     depends_on:
