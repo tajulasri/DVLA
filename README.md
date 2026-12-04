@@ -11,8 +11,7 @@
 > its vulnerabilities and the [blog series](https://jcadima.dev/blog)
 > that explains them goes to the original author.
 >
-> We use it as a decoy to test our Wazuh rules and SOAR playbooks. The
-> changes from the original are:
+> The changes from the original are:
 >
 > - The `docker.sock` mount is removed from `dvla-admin` and
 >   `dvla-horizon`, so step 11 (container escape) is not reproducible here.

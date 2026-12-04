@@ -31,7 +31,7 @@ services:
     volumes:
       - ./:/var/www
       - ${NGINX_CONF_DIR:-./docker-compose/nginx}:/etc/nginx/conf.d
-      # Outside the project tree so code execution in dvla-admin cannot rewrite the logs Wazuh reads
+      # Outside the project tree so code execution in dvla-admin cannot rewrite the access logs
       - ${NGINX_LOG_DIR:-/var/log/dvla/nginx}:/var/log/nginx
     networks:
       - dvla-net
