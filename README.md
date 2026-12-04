@@ -5,6 +5,20 @@
 # Damn Vulnerable Laravel Application (DVLA)
 ### A Deliberately Vulnerable Laravel 12 Application (Artisan Breach)
 
+> **About this version.** This is a modified copy of
+> [DVLA](https://github.com/jcadima/dvla), created by
+> [jcadima](https://github.com/jcadima). All credit for the application,
+> its vulnerabilities and the [blog series](https://jcadima.dev/blog)
+> that explains them goes to the original author.
+>
+> We use it as a decoy to test our Wazuh rules and SOAR playbooks. The
+> changes from the original are:
+>
+> - The `docker.sock` mount is removed from `dvla-admin` and
+>   `dvla-horizon`, so step 11 (container escape) is not reproducible here.
+> - `compose.gvisor.yaml` runs every service under gVisor (`runsc`):
+>   `docker compose -f docker-compose.yml -f compose.gvisor.yaml up -d --build`
+
 A modern, fully Dockerized lab environment for learning real-world 
 Laravel security vulnerabilities. 
 
@@ -91,7 +105,7 @@ http://localhost:8084/login
 | 8    | Open Redirect                    | Medium     | [Post #8](https://jcadima.dev/blog/laravel-open-redirect-token-theft)          |
 | 9    | SSRF                    | High     | [Post #9](https://jcadima.dev/blog/laravel-ssrf-server-side-request-forgery-internal-network)           |
 | 10    | Redis job injection via Horizon                | Critical | [Post #10](https://jcadima.dev/blog/unauthenticated-redis-laravel-horizon-queue-injection)          |
-| 11    | docker.sock escape, host compromise            | Critical | [Post #11](https://jcadima.dev/blog/docker-sock-container-escape-host-compromise)           |
+| 11    | docker.sock escape, host compromise (removed in this version) | Critical | [Post #11](https://jcadima.dev/blog/docker-sock-container-escape-host-compromise)           |
 | 12    | SSTI            | Critical | [Post #12](https://jcadima.dev/blog/laravel-ssti-blade-render-rce)           |
 | 13    | Race Condition            | High | [Post #13](https://jcadima.dev/blog/laravel-race-condition-login-lockout-bypass)          |
 | 14    | Full Kill Chain                                | Critical | Coming Soon          |
@@ -150,4 +164,4 @@ This wipes all data and starts clean. Useful between exercises.
 
 ## License
 
-MIT. Educational use only.
+MIT. Educational use only. Original work by [jcadima](https://github.com/jcadima/dvla).
