@@ -1,0 +1,11 @@
+services:
+  dvla-admin:
+    runtime: runsc
+  dvla-nginx:
+    runtime: runsc
+  dvla-db:
+    runtime: runsc
+  dvla-redis:
+    runtime: runsc
+  dvla-horizon:
+    runtime: runsc
